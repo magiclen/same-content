@@ -41,6 +41,8 @@ features = ["tokio"]
 After enabling the async feature, the async functions are available.
 */
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 pub extern crate generic_array;
 
 use std::{
