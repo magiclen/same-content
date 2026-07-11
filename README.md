@@ -17,7 +17,7 @@ assert!(!same_content_from_files(&mut File::open("tests/data/P1140310.jpg").unwr
 
 ## Change the Buffer Size
 
-The default buffer size for the `same_content_from_files` function and the `same_content_from_readers` function is 256 bytes per stream. If you want to change that, you can use the `same_content_from_files2` function or the `same_content_from_readers2` function, and define a length explicitly.
+The default buffer size for the comparison functions is 8192 bytes per stream. Use a `*_with_buffer_size` function to select a different size with a const generic argument.
 
 For example, to change the buffer size to 4096 bytes,
 
@@ -25,9 +25,8 @@ For example, to change the buffer size to 4096 bytes,
 use std::fs::File;
 
 use same_content::*;
-use same_content::generic_array::typenum::U4096;
 
-assert!(!same_content_from_files2::<U4096>(&mut File::open("tests/data/P1140310.jpg").unwrap(), &mut File::open("tests/data/P1140558.jpg").unwrap()).unwrap());
+assert!(!same_content_from_files_with_buffer_size::<4096>(&mut File::open("tests/data/P1140310.jpg").unwrap(), &mut File::open("tests/data/P1140558.jpg").unwrap()).unwrap());
 ```
 
 ## Asynchronous APIs

@@ -1,9 +1,9 @@
 [package]
 name = "same-content"
-version = "0.1.10"
+version = "0.2.0"
 authors = ["Magic Len <len@magiclen.org>"]
-edition = "2021"
-rust-version = "1.63"
+edition = "2024"
+rust-version = "1.85"
 repository = "https://github.com/magiclen/same-content"
 homepage = "https://magiclen.org/same-content"
 keywords = ["file", "reader", "same", "data", "stream"]
@@ -13,11 +13,10 @@ license = "MIT"
 include = ["src/**/*", "Cargo.toml", "README.md", "LICENSE"]
 
 [dependencies]
-generic-array = "0.14"
-tokio = { version = "1.12", features = ["fs", "io-util"], optional = true }
+tokio = { version = "1", features = ["fs", "io-util"], optional = true }
 
 [dev-dependencies]
-tokio = { version = "1.12", features = ["rt", "macros"] }
+tokio = { version = "1", features = ["rt", "macros"] }
 
 [package.metadata.docs.rs]
 all-features = true
